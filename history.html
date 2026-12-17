@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ประวัติการยืม | BookSpace</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="history.css">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="index.html" class="logo">
+        📚 TaddanaibookSpace
+    </a>
+
+    <nav class="nav-menu">
+        <a href="index.html">หน้าหลัก</a>
+        <a href="index.html#books">หนังสือทั้งหมด</a>
+        <a href="history.html" class="active">ประวัติการยืม</a>
+        <a href="index.html#about">เกี่ยวกับเรา</a>
+    </nav>
+
+</header>
+
+<main class="history-container">
+
+    <div class="history-heading">
+        <span>MY BOOKS</span>
+        <h1>📚 ประวัติการยืมหนังสือ</h1>
+        <p>รายการหนังสือที่คุณเคยยืมจาก BookSpace</p>
+    </div>
+
+    <div class="history-summary">
+        <div>
+            <span>จำนวนหนังสือที่ยืม</span>
+            <h2 id="historyCount">0 เล่ม</h2>
+        </div>
+        <span>📖</span>
+    </div>
+
+    <div class="history-list" id="historyList"></div>
+
+    <div class="no-history" id="noHistory">
+        <div>📚</div>
+        <h2>ยังไม่มีประวัติการยืม</h2>
+        <p>คุณยังไม่ได้ยืมหนังสือจากห้องสมุด</p>
+        <a href="index.html#books">ไปเลือกหนังสือ →</a>
+    </div>
+
+    <button class="clear-btn" id="clearHistory">
+        🗑 ล้างประวัติการยืม
+    </button>
+
+</main>
+
+<footer class="footer">
+    <h2>📚 BookSpace</h2>
+    <p>ระบบห้องสมุดออนไลน์สำหรับทุกคน</p>
+    <p>© 2026 BookSpace. All rights reserved.</p>
+</footer>
+
+<script src="history.js"></script>
+
+</body>
+</html>
