@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | BookSpace</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="auth.css">
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <!-- ด้านซ้าย -->
+    <div class="login-banner">
+
+        <a href="index.html" class="logo">📚 BookSpace</a>
+
+        <div class="banner-content">
+
+            <span class="welcome">WELCOME TO BOOKSPACE</span>
+
+            <h1>
+                พื้นที่เล็ก ๆ<br>
+                สำหรับโลกแห่ง<br>
+                <span>จินตนาการ</span>
+            </h1>
+
+            <p>
+                เปิดหนังสือสักเล่ม แล้วออกเดินทาง
+                ไปพบกับเรื่องราวใหม่ ๆ ที่รอคุณอยู่
+            </p>
+
+            <div class="book-illustration">
+                📚 🌷 📖
+            </div>
+
+            <div class="quote">
+                "A reader lives a thousand lives"
+            </div>
+
+        </div>
+
+        <small>© 2026 BookSpace</small>
+
+    </div>
+
+
+    <!-- ด้านขวา -->
+    <div class="login-form">
+
+        <a href="index.html" class="back-home">
+            ← กลับหน้าหลัก
+        </a>
+
+        <div class="form-heading">
+
+            <div class="form-icon">🌸</div>
+
+            <h2>ยินดีต้อนรับกลับมา</h2>
+
+            <p>มาหาหนังสือเล่มโปรดกันเถอะ!</p>
+
+        </div>
+
+        <form id="loginForm">
+
+            <div class="input-group">
+
+                <label>อีเมลของคุณ</label>
+
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="example@email.com"
+                    required
+                >
+
+            </div>
+
+            <div class="input-group">
+
+                <label>รหัสผ่าน</label>
+
+                <div class="password-box">
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="กรอกรหัสผ่านของคุณ"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="show-password"
+                        id="togglePassword">
+                        แสดง
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="form-options">
+
+                <label class="remember">
+                    <input type="checkbox">
+                    จดจำฉันไว้
+                </label>
+
+                <a href="#" id="forgotPassword">
+                    ลืมรหัสผ่าน?
+                </a>
+
+            </div>
+
+            <button type="submit" class="login-btn">
+                เข้าสู่ระบบ
+            </button>
+
+        </form>
+
+        <div class="divider">
+            <span>หรือ</span>
+        </div>
+
+        <p class="register-text">
+            ยังไม่มีบัญชี?
+            <a href="register.html">สมัครสมาชิก</a>
+        </p>
+
+        <div class="bottom-decoration">
+            ☁️ อ่านหนังสืออย่างมีความสุข ☁️
+        </div>
+
+    </div>
+
+</div>
+
+<script src="auth.js"></script>
+
+</body>
+</html>
