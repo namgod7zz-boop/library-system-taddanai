@@ -1,8 +1,8 @@
 
-// ================================
-// BOOKSPACE JAVASCRIPT
-// SEARCH + BORROW HISTORY
-// ================================
+ // ================================
+ // BOOKSPACE JAVASCRIPT
+ // SEARCH + BORROW HISTORY + LOGIN + LOGOUT
+ // ================================
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -21,19 +21,110 @@ document.addEventListener("DOMContentLoaded", function () {
     const historyCount = document.getElementById("historyCount");
     const clearHistoryButton = document.getElementById("clearHistory");
 
+    const loginButton = document.getElementById("loginButton");
+    const logoutButton = document.getElementById("logoutButton");
+    const userWelcome = document.getElementById("userWelcome");
+
+    // ================================
+    // CHECK LOGIN
+    // ================================
+
+    function isLoggedIn() {
+        const user = JSON.parse(
+            sessionStorage.getItem("bookspaceCurrentUser") || "null"
+        );
+
+        return localStorage.getItem("isLoggedIn") === "true" && user !== null;
+    }
+
     // ================================
     // LOAD BORROW HISTORY
     // ================================
 
     let borrowHistory = JSON.parse(
-        localStorage.getItem("borrowHistory")
-    ) || [];
+        localStorage.getItem("borrowHistory") || "[]"
+    );
+
+    // ================================
+    // LOGIN / LOGOUT DISPLAY
+    // ================================
+
+    function updateLoginDisplay() {
+
+        const currentUser = JSON.parse(
+            sessionStorage.getItem("bookspaceCurrentUser") || "null"
+        );
+
+        if (isLoggedIn() && currentUser) {
+
+            if (loginButton) {
+                loginButton.style.display = "none";
+            }
+
+            if (logoutButton) {
+                logoutButton.style.display = "inline-block";
+            }
+
+            if (userWelcome) {
+                userWelcome.textContent = "สวัสดีคุณ " + currentUser.name;
+            }
+
+        } else {
+
+            if (loginButton) {
+                loginButton.style.display = "inline-block";
+            }
+
+            if (logoutButton) {
+                logoutButton.style.display = "none";
+            }
+
+            if (userWelcome) {
+                userWelcome.textContent = "";
+            }
+
+        }
+
+    }
+
+    updateLoginDisplay();
+
+    // ================================
+    // LOGOUT SYSTEM
+    // ================================
+
+    if (logoutButton) {
+
+        logoutButton.addEventListener("click", function () {
+
+            const confirmLogout = confirm(
+                "คุณต้องการออกจากระบบหรือไม่?"
+            );
+
+            if (confirmLogout) {
+
+                localStorage.removeItem("isLoggedIn");
+
+                sessionStorage.removeItem("bookspaceCurrentUser");
+                sessionStorage.removeItem("returnAfterLogin");
+
+                alert("ออกจากระบบเรียบร้อยแล้ว 🌸");
+
+                window.location.href = "login.html";
+
+            }
+
+        });
+
+    }
 
     // ================================
     // SEARCH BOOKS
     // ================================
 
     function searchBooks() {
+
+        if (!searchInput) return;
 
         const keyword = searchInput.value.trim().toLowerCase();
 
@@ -59,23 +150,35 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
-        bookCount.textContent = keyword
-            ? "พบหนังสือ " + found + " เล่ม"
-            : "หนังสือทั้งหมด " + found + " เล่ม";
+        if (bookCount) {
+            bookCount.textContent = keyword
+                ? "พบหนังสือ " + found + " เล่ม"
+                : "หนังสือทั้งหมด " + found + " เล่ม";
+        }
 
-        noResult.style.display = found === 0 ? "block" : "none";
+        if (noResult) {
+            noResult.style.display = found === 0 ? "block" : "none";
+        }
 
     }
 
-    searchButton.addEventListener("click", searchBooks);
+    if (searchButton) {
+        searchButton.addEventListener("click", searchBooks);
+    }
 
-    searchInput.addEventListener("input", searchBooks);
+    if (searchInput) {
 
-    searchInput.addEventListener("keydown", function (event) {
-        if (event.key === "Enter") {
-            searchBooks();
-        }
-    });
+        searchInput.addEventListener("input", searchBooks);
+
+        searchInput.addEventListener("keydown", function (event) {
+
+            if (event.key === "Enter") {
+                searchBooks();
+            }
+
+        });
+
+    }
 
     // ================================
     // SAVE BORROW HISTORY
@@ -95,6 +198,8 @@ document.addEventListener("DOMContentLoaded", function () {
     // ================================
 
     function displayHistory() {
+
+        if (!historyList || !noHistory || !historyCount) return;
 
         historyList.innerHTML = "";
 
@@ -154,7 +259,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const button = card.querySelector(".borrow-btn");
 
+        if (!button) return;
+
         button.addEventListener("click", function () {
+
+            // ตรวจสอบ Login ก่อนยืม
+            if (!isLoggedIn()) {
+
+                alert("กรุณาเข้าสู่ระบบก่อนยืมหนังสือ!");
+
+                sessionStorage.setItem(
+                    "returnAfterLogin",
+                    "index.html#books"
+                );
+
+                window.location.href = "login.html";
+
+                return;
+
+            }
 
             const title = card.querySelector("h3").textContent;
             const author = card.querySelector(".book-info p").textContent;
@@ -192,7 +315,6 @@ document.addEventListener("DOMContentLoaded", function () {
             // บันทึกข้อมูล
             saveHistory();
 
-            // แสดงประวัติใหม่
             displayHistory();
 
             alert(
@@ -210,33 +332,37 @@ document.addEventListener("DOMContentLoaded", function () {
     // CLEAR BORROW HISTORY
     // ================================
 
-    clearHistoryButton.addEventListener("click", function () {
+    if (clearHistoryButton) {
 
-        if (borrowHistory.length === 0) {
+        clearHistoryButton.addEventListener("click", function () {
 
-            alert("ยังไม่มีประวัติการยืม");
+            if (borrowHistory.length === 0) {
 
-            return;
+                alert("ยังไม่มีประวัติการยืม");
 
-        }
+                return;
 
-        const confirmClear = confirm(
-            "คุณต้องการล้างประวัติการยืมทั้งหมดหรือไม่?"
-        );
+            }
 
-        if (confirmClear) {
+            const confirmClear = confirm(
+                "คุณต้องการล้างประวัติการยืมทั้งหมดหรือไม่?"
+            );
 
-            borrowHistory = [];
+            if (confirmClear) {
 
-            saveHistory();
+                borrowHistory = [];
 
-            displayHistory();
+                saveHistory();
 
-            alert("ล้างประวัติการยืมเรียบร้อยแล้ว");
+                displayHistory();
 
-        }
+                alert("ล้างประวัติการยืมเรียบร้อยแล้ว");
 
-    });
+            }
+
+        });
+
+    }
 
     // ================================
     // INITIAL DISPLAY
