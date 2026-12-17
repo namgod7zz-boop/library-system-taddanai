@@ -29,7 +29,7 @@ document.getElementById("loginForm").addEventListener("submit", function(e) {
         }));
 
         alert("เข้าสู่ระบบสำเร็จ 🌸 ยินดีต้อนรับ " + user.name);
-        window.location.href = "index.html";
+        window.location.href = "index2.html";
     } else {
         alert("อีเมลหรือรหัสผ่านไม่ถูกต้อง");
     }
@@ -37,5 +37,5 @@ document.getElementById("loginForm").addEventListener("submit", function(e) {
 
 document.getElementById("forgotPassword").addEventListener("click", function(e) {
     e.preventDefault();
-    alert("กรุณาติดต่อผู้ดูแลระบบเพื่อรีเซ็ตรหัสผ่าน 🌷");
+    alert("กรุณาติดต่อผู้ดูแลระบบเพื่อรีเซ็ตรหัสผ่าน");
 });

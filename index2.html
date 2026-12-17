@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BookSpace | ห้องสมุดออนไลน์</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./index.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <a href="index.html" class="logo">
+        <span>📚</span> TaddanaibookSpace
+    </a>
+
+    <nav class="nav-menu">
+        <a href="#home" class="active">หน้าหลัก</a>
+        <a href="#books">หนังสือทั้งหมด</a>
+        <a href="#about">เกี่ยวกับเรา</a>
+    </nav>
+
+    <div class="nav-actions">
+        <a href="#books" class="btn-login">
+            ค้นหาหนังสือ
+        </a>
+    </div>
+
+</header>
+
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="hero-label">
+            ✨ ห้องสมุดออนไลน์สำหรับทุกคน
+        </span>
+
+        <h1>
+            เปิดโลกแห่งการอ่าน<br>
+            <span>ได้ทุกที่ ทุกเวลา</span>
+        </h1>
+
+        <p>
+            ค้นพบหนังสือเล่มโปรดของคุณ
+            พร้อมเลือกอ่านหนังสือที่น่าสนใจ
+            ได้อย่างสะดวกและง่ายดาย
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#books" class="btn-primary btn-large">
+                📖 ค้นหาหนังสือ
+            </a>
+
+            <a href="#about" class="btn-secondary btn-large">
+                เกี่ยวกับเรา
+            </a>
+
+        </div>
+
+        <div class="hero-stats">
+
+            <div>
+                <h3>1,000+</h3>
+                <p>หนังสือในห้องสมุด</p>
+            </div>
+
+            <div>
+                <h3>500+</h3>
+                <p>สมาชิกของเรา</p>
+            </div>
+
+            <div>
+                <h3>24/7</h3>
+                <p>บริการออนไลน์</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img
+            src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1000"
+            alt="ห้องสมุดออนไลน์"
+        >
+
+        <div class="floating-card">
+
+            <span>📚</span>
+
+            <div>
+                <strong>เริ่มต้นอ่านวันนี้</strong>
+                <small>หนังสือดี ๆ รอคุณอยู่</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SEARCH SECTION -->
+<section class="search-section">
+
+    <span class="section-label">DISCOVER BOOKS</span>
+
+    <h2>ค้นหาหนังสือที่คุณสนใจ</h2>
+
+    <p>ค้นหาจากชื่อหนังสือหรือชื่อผู้แต่ง</p>
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍 ค้นหาชื่อหนังสือ หรือชื่อผู้แต่ง..."
+        >
+
+        <button type="button" id="searchButton">
+            ค้นหา
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- BOOK SECTION -->
+<section class="book-section" id="books">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-label">OUR COLLECTION</span>
+            <h2>หนังสือแนะนำ</h2>
+            <p>เลือกอ่านหนังสือที่น่าสนใจจากห้องสมุดของเรา</p>
+        </div>
+
+        <span class="book-count" id="bookCount">
+            หนังสือทั้งหมด 4 เล่ม
+        </span>
+
+    </div>
+
+
+    <div class="book-grid" id="bookGrid">
+
+        <!-- BOOK 1 -->
+        <div class="book-card">
+
+            <div class="book-image">
+                <img
+                    src="https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg"
+                    alt="Atomic Habits"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="book-info">
+
+                <span class="category">พัฒนาตนเอง</span>
+
+                <h3>Atomic Habits</h3>
+
+                <p>James Clear</p>
+
+                <button class="borrow-btn" type="button">
+                    ดูรายละเอียดหนังสือ
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- BOOK 2 -->
+        <div class="book-card">
+
+            <div class="book-image">
+                <img
+                    src="https://covers.openlibrary.org/b/isbn/9780857197689-L.jpg"
+                    alt="The Psychology of Money"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="book-info">
+
+                <span class="category">การเงิน</span>
+
+                <h3>The Psychology of Money</h3>
+
+                <p>Morgan Housel</p>
+
+                <button class="borrow-btn" type="button">
+                    ดูรายละเอียดหนังสือ
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- BOOK 3 -->
+        <div class="book-card">
+
+            <div class="book-image">
+                <img
+                    src="images.jpg"
+                    alt="Rich Dad Poor Dad"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="book-info">
+
+                <span class="category">ธุรกิจ</span>
+
+                <h3>Rich Dad Poor Dad</h3>
+
+                <p>Robert Kiyosaki</p>
+
+                <button class="borrow-btn" type="button">
+                    ดูรายละเอียดหนังสือ
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- BOOK 4 -->
+        <div class="book-card">
+
+            <div class="book-image">
+                <img
+                    src="https://covers.openlibrary.org/b/isbn/9780061122415-L.jpg"
+                    alt="The Alchemist"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="book-info">
+
+                <span class="category">วรรณกรรม</span>
+
+                <h3>The Alchemist</h3>
+
+                <p>Paulo Coelho</p>
+
+                <button class="borrow-btn" type="button">
+                    ดูรายละเอียดหนังสือ
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- NO RESULT -->
+    <div class="no-result" id="noResult">
+
+        <span>📚</span>
+
+        <h3>ไม่พบหนังสือที่ค้นหา</h3>
+
+        <p>ลองค้นหาด้วยชื่อหนังสือหรือชื่อผู้แต่งอื่น</p>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+<section class="about-section" id="about">
+
+    <div class="about-content">
+
+        <div class="about-icon">📚</div>
+
+        <span>ABOUT BOOKSPACE</span>
+
+        <h2>อ่านง่าย ค้นหาสะดวก</h2>
+
+        <p>
+            BookSpace คือเว็บไซต์ห้องสมุดออนไลน์
+            ที่รวบรวมหนังสือหลากหลายประเภท
+            เพื่อช่วยให้ทุกคนเข้าถึงแหล่งความรู้
+            และสนุกกับการอ่านหนังสือได้ทุกที่ทุกเวลา
+        </p>
+
+        <a href="#books" class="about-btn">
+            เริ่มค้นหาหนังสือ →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <h2>📚 BookSpace</h2>
+
+    <p>ระบบห้องสมุดออนไลน์สำหรับทุกคน</p>
+
+    <div class="footer-line"></div>
+
+    <p class="copyright">
+        © 2026 BookSpace. All rights reserved.
+    </p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+<script src="./script.js"></script>
+
+</body>
+</html>
