@@ -24,6 +24,7 @@
     <nav class="nav-menu">
         <a href="#home" class="active">หน้าหลัก</a>
         <a href="#books">หนังสือทั้งหมด</a>
+        <a href="#history">ประวัติการยืม</a>
         <a href="#about">เกี่ยวกับเรา</a>
     </nav>
 
@@ -42,7 +43,7 @@
     <div class="hero-content">
 
         <span class="hero-label">
-             ห้องสมุดออนไลน์สำหรับทุกคน
+            ห้องสมุดออนไลน์สำหรับทุกคน
         </span>
 
         <h1>
@@ -178,7 +179,7 @@
                 <p>James Clear</p>
 
                 <button class="borrow-btn" type="button">
-                    ดูรายละเอียดหนังสือ
+                    ยืมหนังสือ
                 </button>
 
             </div>
@@ -206,7 +207,7 @@
                 <p>Morgan Housel</p>
 
                 <button class="borrow-btn" type="button">
-                    ดูรายละเอียดหนังสือ
+                    ยืมหนังสือ
                 </button>
 
             </div>
@@ -234,7 +235,7 @@
                 <p>Robert Kiyosaki</p>
 
                 <button class="borrow-btn" type="button">
-                    ดูรายละเอียดหนังสือ
+                    ยืมหนังสือ
                 </button>
 
             </div>
@@ -262,7 +263,7 @@
                 <p>Paulo Coelho</p>
 
                 <button class="borrow-btn" type="button">
-                    ดูรายละเอียดหนังสือ
+                    ยืมหนังสือ
                 </button>
 
             </div>
@@ -282,6 +283,49 @@
         <p>ลองค้นหาด้วยชื่อหนังสือหรือชื่อผู้แต่งอื่น</p>
 
     </div>
+
+</section>
+
+
+<!-- BORROW HISTORY -->
+<section class="history-section" id="history">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-label">BORROW HISTORY</span>
+            <h2>ประวัติการยืมหนังสือ</h2>
+            <p>รายการหนังสือที่คุณเคยยืมจาก BookSpace</p>
+        </div>
+
+        <span class="book-count" id="historyCount">
+            ยืมแล้ว 0 เล่ม
+        </span>
+
+    </div>
+
+    <!-- HISTORY LIST -->
+    <div class="history-list" id="historyList">
+    </div>
+
+    <!-- EMPTY HISTORY -->
+    <div class="no-history" id="noHistory">
+
+        <span>📖</span>
+
+        <h3>ยังไม่มีประวัติการยืม</h3>
+
+        <p>เลือกหนังสือที่สนใจเพื่อเริ่มต้นยืมได้เลย</p>
+
+        <a href="#books" class="about-btn">
+            ไปเลือกหนังสือ
+        </a>
+
+    </div>
+
+    <button type="button" class="clear-history" id="clearHistory">
+        🗑 ล้างประวัติการยืม
+    </button>
 
 </section>
 
@@ -331,6 +375,7 @@
 
 <!-- JAVASCRIPT -->
 <script src="./script.js"></script>
+<script src="./borrow-history.js"></script>
 
 </body>
 </html>
